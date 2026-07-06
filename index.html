@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <link rel="icon" href="./image/vite.ico" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="A modern Trello-style Kanban board for managing tasks efficiently" />
+      <title>Kanban Board | Task Manager</title>
+      <!-- <link rel="stylesheet" href="/node_modules/@fortawesome/fontawesome-free/css/all.min.css" /> -->
+      <!-- <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css" /> -->
+      <link rel="stylesheet" href="./css/all.min.css" />
+      <link rel="stylesheet" href="./css/bootstrap.min.css" />
+      <link rel="stylesheet" href="./css/style.css" />
+   </head>
+
+   <body>
+      <nav class="bg-primary p-3 text-white">
+         <div class="d-flex align-items-center justify-content-between container">
+            <h1 class="m-0 fs-4"><i class="fa-solid fa-table-columns me-2"></i>Kanban</h1>
+            <button
+               id="add-task"
+               type="button"
+               data-bs-toggle="modal"
+               data-bs-target="#exampleModal"
+               class="btn p-2 bg-white bg-opacity-25 fs-6 text-white fw-lighter d-flex align-items-center justify-content-center"
+            >
+               <i class="fa-solid fa-plus"></i>
+            </button>
+            <div id="toast" class="toast-notification">Task added successfully!</div>
+         </div>
+      </nav>
+
+      <main class="p-3">
+         <section class="container">
+            <div class="row g-3">
+               <!-- To Do -->
+               <section class="col-12 col-md-4">
+                  <div class="main-card shadow rounded-4 border border-2 p-3 h-100">
+                     <div class="d-flex align-items-center gap-2">
+                        <span class="p-2 rounded-3 bg-stat-100 text-slate-500"><i class="fa-solid fa-clipboard-list"></i></span>
+                        <div>
+                           <h2 class="m-0 fs-6 fw-medium">To Do</h2>
+                           <p id="to-do-count" class="text-slate-400 fs-12 m-0">0 task</p>
+                        </div>
+                     </div>
+
+                     <div id="to-do-tasks" class="mt-3 d-flex flex-column gap-3"></div>
+                  </div>
+               </section>
+               <!-- In Progress -->
+               <section class="col-12 col-md-4">
+                  <div class="main-card shadow rounded-4 border border-2 p-3 h-100">
+                     <div class="d-flex align-items-center gap-2">
+                        <span class="p-2 rounded-3 bg-amber-50 text-amber-500"><i class="fa-solid fa-spinner"></i></span>
+                        <div>
+                           <h2 class="m-0 fs-6 fw-medium">In Progress</h2>
+                           <p id="in-progress-count" class="text-slate-400 fs-12 m-0">0 task</p>
+                        </div>
+                     </div>
+
+                     <div id="in-progress-tasks" class="mt-3 d-flex flex-column gap-3"></div>
+                  </div>
+               </section>
+               <!-- Completed -->
+               <section class="col-12 col-md-4">
+                  <div class="main-card shadow rounded-4 border border-2 p-3 h-100">
+                     <div class="d-flex align-items-center gap-2">
+                        <span class="p-2 rounded-3 bg-emerald-50 text-emerald-500"><i class="fa-solid fa-circle-check"></i></span>
+
+                        <div>
+                           <h2 class="m-0 fs-6 fw-medium">Completed</h2>
+                           <p id="completed-count" class="text-slate-400 fs-12 m-0">0 task</p>
+                        </div>
+                     </div>
+
+                     <div id="completed-tasks" class="mt-3 d-flex flex-column gap-3"></div>
+                  </div>
+               </section>
+            </div>
+         </section>
+      </main>
+
+      <section class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+         <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+               <!-- Header -->
+               <div class="modal-header">
+                  <h5 class="modal-title" id="modalLabel">Create New Task</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+               </div>
+
+               <!-- Body -->
+               <div class="modal-body">
+                  <form id="task-form">
+                     <!-- Task Title -->
+                     <div class="mb-4">
+                        <label for="task-title" class="form-label fw-medium">
+                           <i class="fa-solid fa-heading text-secondary me-1"></i>
+                           Task Title <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" id="task-title" name="title" class="form-control" placeholder="What needs to be done?" required />
+                        <p id="title-error" class="text-red-500 fs-12 mt-1 d-none">Title must be at least 3 characters and contain only letters</p>
+                     </div>
+
+                     <!-- Priority & Due Date -->
+                     <div class="row g-3 mb-4">
+                        <!-- Priority -->
+                        <div class="col-sm-6">
+                           <label class="form-label fw-medium">
+                              <i class="fa-solid fa-flag text-secondary me-1"></i>
+                              Priority
+                           </label>
+                           <select class="form-select" id="priority" name="priority">
+                              <option value="low">Low</option>
+                              <option value="medium" selected>Medium</option>
+                              <option value="high">High</option>
+                           </select>
+                        </div>
+
+                        <!-- Due Date -->
+                        <div class="col-sm-6">
+                           <label class="form-label fw-medium">
+                              <i class="fa-regular fa-calendar text-secondary me-1"></i>
+                              Due Date
+                           </label>
+                           <input type="date" class="form-control" name="dueDate" id="dueDate" />
+                           <p id="date-error" class="text-red-500 fs-12 mt-1 d-none">Due date cannot be in the past</p>
+                        </div>
+                     </div>
+
+                     <!-- Description -->
+                     <div class="mb-4">
+                        <label class="form-label fw-medium">
+                           <i class="fa-solid fa-align-left text-secondary me-1"></i>
+                           Description
+                        </label>
+                        <textarea class="form-control resize-none" rows="3" maxlength="500" id="description" name="description" placeholder="Add more details about this task..."></textarea>
+
+                        <div class="d-flex justify-content-end mt-1">
+                           <small id="char-count" class="text-secondary">0/500</small>
+                        </div>
+                     </div>
+
+                     <!-- Actions -->
+                     <div class="d-flex gap-3">
+                        <button id="cancel-task" type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">Cancel</button>
+
+                        <button id="add-new-task" type="button" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-1">
+                           <i class="fa-solid fa-plus"></i>
+                           Add Task
+                        </button>
+                     </div>
+                  </form>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script> -->
+      <script src="./js/bootstrap.bundle.min.js"></script>
+      <script type="module" src="./js/main.js"></script>
+   </body>
+</html>
